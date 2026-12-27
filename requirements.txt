@@ -2,6 +2,6 @@ fastapi
 uvicorn
 mcp>=1.10,<2
 openai
-sqlalchemy
+sqlalchemy<2.1
 psycopg2-binary
 httpx
