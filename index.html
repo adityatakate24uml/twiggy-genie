@@ -1,0 +1,21 @@
+<!doctype html><meta name="viewport" content="width=device-width"><title>Genie</title>
+<style>body{font:15px system-ui;max-width:700px;margin:auto;padding:12px}input,select,button{padding:6px;margin:2px}pre{white-space:pre-wrap;background:#8882;padding:8px}</style>
+<h2>Twiggy Genie</h2>
+<div id=au><input id=email placeholder=Email><input id=password type=password placeholder="Password (8+)"><br>
+<select id=diet><option>veg<option>jain<option>eggetarian<option>nonveg</select>
+<select id=city><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select>
+<input id=allergens placeholder="Allergens, comma separated"><input id=budget type=number value=500>
+<input id=address placeholder=Address><br><button onclick="go('signup')">Sign up</button><button onclick="go('login')">Log in</button></div>
+<h3>Cart</h3><pre id=cart>empty</pre><div id=log></div>
+<input id=m placeholder="Order something spicy under 300" size=40><button onclick=send()>Send</button>
+<script>
+let t
+const $=i=>document.getElementById(i)
+async function api(u,b){const r=await fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:b&&JSON.stringify(b)});const j=await r.json();if(!r.ok){alert(j.detail);throw j}return j}
+async function go(k){const profile={diet:diet.value,city:city.value,budget:+budget.value,address:address.value,allergens:allergens.value.split(',').map(s=>s.trim()).filter(Boolean)}
+t=(await api('/api/'+k,{email:email.value,password:password.value,profile})).token;au.hidden=true}
+function add(s){const e=document.createElement('pre');e.textContent=s;log.append(e)}
+async function send(){const message=m.value;m.value='';add('You: '+message);const r=await api('/api/chat',{message})
+r.trace.forEach(x=>add('🔧 '+x.tool+' '+JSON.stringify(x.args)));add('Genie: '+r.reply)
+const c=await api('/api/cart');cart.textContent=c.items.map(i=>i.qty+' × '+i.name+' ₹'+i.price).join('\n')+'\nTotal ₹'+c.total}
+</script>
