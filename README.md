@@ -13,4 +13,6 @@ Connect MCP Inspector to URL/mcp with header `Authorization: Bearer <token>`.
 
 ## Evals
     python evals.py URL 25
-Results: paste the real table here.
+Refusal cases count any reply as success, so this check is rough. Errored runs count as failures.
+
+Results: not run yet.

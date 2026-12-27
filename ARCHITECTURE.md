@@ -7,4 +7,6 @@ Browser -> FastAPI -> agent (LLM) -> MCP client -> /mcp -> tools -> database.
 - Order status is computed from elapsed time (one step per minute).
 
 ## Limits
-Chat history is in memory. Closed means `is_open: false`. No streaming.
+Chat history is in memory. Closed means `is_open: false`. No streaming. No unit tests or profile editing.
+Allergies typed only in chat are left to the model; code enforces the saved profile.
+Orders above Rs 2000 need one explicit "confirm", not two separate replies.
