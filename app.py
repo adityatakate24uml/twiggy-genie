@@ -9,7 +9,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 from openai import AsyncOpenAI
 
-def load(n): return json.load(open(f"data/{n}.json", encoding="utf-8"))
+def load(n): return json.load(open(f"{n}.json", encoding="utf-8"))
 REST = {r["id"]: r for r in load("restaurants")}
 DISH = {d["id"]: d for d in load("dishes")}
 CITY = {c: tuple(sum(r[k] for r in REST.values() if r["city"] == c) / sum(r["city"] == c for r in REST.values())
